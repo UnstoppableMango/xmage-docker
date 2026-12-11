@@ -13,6 +13,9 @@ WORKDIR /opt/xmage
 # Upstream test fixes the pinned release lacks. Drop each once XMAGE_VERSION includes it.
 COPY patches/ /tmp/patches/
 RUN git apply /tmp/patches/*.patch
+# Mage.Verify reads these from the classpath instead of downloading MtgJson's latest build.
+COPY --from=ghcr.io/unmango/mtgjson:5.3.0.20261211@sha256:1a5667a5d95216f9b2a3987f18af333b4d72737f0de331a154d45c57b1e435a8 \
+    /mtgjson/ Mage.Verify/src/test/resources/mage/verify/mtgjson/
 # https://github.com/magefree/mage/blob/master/.travis.yml#L11
 RUN --mount=type=cache,target=/root/.m2 mvn test -B \
     -Dxmage.dataCollectors.printGameLogs=false \
