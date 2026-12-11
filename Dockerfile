@@ -10,6 +10,10 @@ ADD https://github.com/magefree/mage.git#${UPSTREAM_VERSION} /opt/xmage
 FROM base AS test
 
 WORKDIR /opt/xmage
+# Raging Goblin's printings differ in rarity, and the test picks one at random.
+# TODO: drop once XMAGE_VERSION includes https://togithub.com/magefree/mage/commit/0df7275a
+RUN sed -i 's|"Raging Goblin", 3); // {R}|"Goblin Piker", 3); // {1}{R}|' \
+    Mage.Tests/src/test/java/org/mage/test/serverside/deck/BotDeckBuildTest.java
 # https://github.com/magefree/mage/blob/master/.travis.yml#L11
 RUN --mount=type=cache,target=/root/.m2 mvn test -B \
     -Dxmage.dataCollectors.printGameLogs=false \
